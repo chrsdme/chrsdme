@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="Welcome to Cristian&#x27;s Lab.">
+<defs><linearGradient id="bg" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0b131f"/><stop offset="1" stop-color="#214d6d"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#86cbf4" stroke-opacity=".10"/></pattern></defs>
+<rect x="1" y="1" width="1198" height="268" rx="23" fill="url(#bg)" stroke="#365875" stroke-width="2"/>
+<rect x="740" y="2" width="458" height="266" rx="22" fill="url(#grid)"/>
+<circle cx="1130" cy="77" r="156" fill="none" stroke="#78caff" stroke-opacity=".13"/><circle cx="1130" cy="77" r="113" fill="none" stroke="#78caff" stroke-opacity=".15"/>
+<text x="54" y="52" fill="#a6cde7" font-family="DejaVu Sans Mono,monospace" font-size="19">cristian@lab:~$ whoami</text>
+<text x="54" y="115" fill="#e7f7ff" font-family="DejaVu Sans,Arial,sans-serif" font-size="49" font-weight="700">Welcome to Cristian&#x27;s Lab.</text>
+<text x="55" y="183" fill="#bddbec" font-family="DejaVu Sans,Arial,sans-serif" font-size="21">AI · Linux · Networking · Security</text>
+</svg>

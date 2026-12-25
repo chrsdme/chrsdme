@@ -1,0 +1,52 @@
+name: Update blue contribution snake
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/contribution-snake.yml'
+permissions:
+  contents: write
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate from real contribution data
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: chrsdme
+          outputs: |
+            dist/github-contribution-grid-snake.svg?palette=github-dark&color_snake=%23d7f8ff&color_dots=%231d2c3c,%23275174,%23367ea9,%2368b7e4,%23a3ddfb
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to output branch without touching main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/github-contribution-grid-snake.svg
+          gh auth setup-git
+          git clone --no-checkout "https://github.com/$REPOSITORY.git" output-repo
+          cd output-repo
+          if git ls-remote --exit-code --heads origin output >/dev/null; then
+            git checkout -b output origin/output
+          else
+            git checkout --orphan output
+            git rm -rf . --ignore-unmatch
+          fi
+          cp ../dist/github-contribution-grid-snake.svg .
+          git add github-contribution-grid-snake.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Update contribution snake"
+            git push origin HEAD:output
+          fi
