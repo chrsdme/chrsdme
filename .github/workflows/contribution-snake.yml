@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/contribution-snake.yml'
+      - '.github/scripts/render_stats.py'
 permissions:
   contents: write
 concurrency:
@@ -17,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Checkout profile sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Generate from real contribution data
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
         with:
@@ -25,6 +28,10 @@ jobs:
             dist/github-contribution-grid-snake.svg?palette=github-dark&color_snake=%23d7f8ff&color_dots=%231d2c3c,%23275174,%23367ea9,%2368b7e4,%23a3ddfb
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate live blue statistics
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/render_stats.py
       - name: Publish to output branch without touching main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,8 +49,8 @@ jobs:
             git checkout --orphan output
             git rm -rf . --ignore-unmatch
           fi
-          cp ../dist/github-contribution-grid-snake.svg .
-          git add github-contribution-grid-snake.svg
+          cp ../dist/github-contribution-grid-snake.svg ../dist/languages.svg ../dist/commit-activity.svg .
+          git add github-contribution-grid-snake.svg languages.svg commit-activity.svg
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --cached --quiet; then
